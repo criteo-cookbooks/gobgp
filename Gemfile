@@ -3,7 +3,7 @@ source 'https://rubygems.org'
 gem 'berkshelf'
 
 group :unit_test do
-  gem 'chef', '= 14.7.17'
+  gem 'chef', '>= 15.3'
   gem 'chefspec', '>= 7.4.0'
   gem 'fakefs'
   gem 'webmock'
@@ -18,5 +18,5 @@ end
 
 group :lint do
   gem 'foodcritic'
-  gem 'rubocop', '= 0.65.0'
+  gem 'rubocop'
 end

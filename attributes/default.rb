@@ -1,3 +1,5 @@
+# Directory where the gobgp/gobgpd binaries are linked (passed to the ark resource)
+default['gobgp']['prefix_bin'] = '/usr/local/bin'
 default['gobgp']['user'] = 'gobgpd'
 default['gobgp']['group'] = 'gobgpd'
 default['gobgp']['config_file'] = '/etc/gobgpd.conf'

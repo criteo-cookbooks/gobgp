@@ -9,7 +9,8 @@ require 'yaml'
 user = node['gobgp']['user']
 group = node['gobgp']['group']
 config_file = node['gobgp']['config_file']
-binary = ::File.join(node['ark']['prefix_bin'], 'gobgpd')
+prefix_bin = node['gobgp']['prefix_bin']
+binary = ::File.join(prefix_bin, 'gobgpd')
 cmd = "#{binary} -f #{config_file} -t yaml -p --sdnotify"
 gobgp_version = node['gobgp']['version'] || '2.30.0'
 checksum = node['gobgp']['checksum'] || 'a83e9df4150d78d62d41e6bf218b82d16d0f716843e7e0b70fe443ed3cd991fa'
@@ -19,6 +20,7 @@ ark 'gobgp' do
   url              "https://github.com/osrg/gobgp/releases/download/v#{gobgp_version}/gobgp_#{gobgp_version}_linux_amd64.tar.gz"
   checksum         checksum
   version          gobgp_version
+  prefix_bin       prefix_bin
   has_binaries     %w[gobgp gobgpd]
   strip_components 0
   notifies         :restart, 'systemd_service[gobgpd]', :delayed

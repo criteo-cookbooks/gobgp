@@ -2,7 +2,7 @@
 ---
 driver:
   name: dokken
-  chef_version: 14.7.17
+  chef_version: 18 # ark 7 requires chef >= 15.3
   privileged: true # because Docker and SystemD/Upstart
 
 transport:
@@ -10,33 +10,21 @@ transport:
 
 provisioner:
   name: dokken
+  chef_license: accept-no-persist
 
 verifier:
   name: inspec
 
 platforms:
-- name: centos-7
+- name: centos-stream-10
   driver:
-    image: centos:7
-    intermediate_instructions:
-      - RUN yum clean all
+    image: dokken/centos-stream-10
     pid_one_command: /usr/lib/systemd/systemd
-
-- name: fedora-29
-  driver:
-    image: fedora:29
-    intermediate_instructions:
-    - RUN yum clean all
-    pid_one_command: /usr/lib/systemd/systemd
-
-- name: ubuntu-16.04
-  driver:
-    image: ubuntu:16.04
-    pid_one_command: /bin/systemd
-    intermediate_instructions:
-      - RUN /usr/bin/apt-get update
 
 suites:
 - name: default
+  verifier:
+    inspec_tests:
+      - test/integration/inspec
   run_list:
     - gobgp::default

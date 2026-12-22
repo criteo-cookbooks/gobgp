@@ -20,5 +20,9 @@ describe 'gobgp::default' do
     it 'converges successfully' do
       expect { chef_run }.to_not raise_error
     end
+
+    it 'installs the binaries in the configured prefix_bin' do
+      expect(chef_run).to install_ark('gobgp').with(prefix_bin: '/usr/local/bin')
+    end
   end
 end
